@@ -25,6 +25,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PROP_DIR = "propiedades"
 WA_PHONE = "56998383991"
 EMAIL_DESTINO = "tuasesoriainmobiliariacl@gmail.com"
+# Datos legales del pie de página. "Asesoria" va sin tilde: así está en el nombre legal.
+LEGAL_LINE = "Tu Asesoria Inmobiliaria SpA · RUT 77.480.793-4 · General del Canto 105, Providencia"
 
 # ======================================================================
 # 1) CATÁLOGO DE PROPIEDADES — orden de publicación acordado con el cliente
@@ -574,8 +576,9 @@ def footer_html(prefix):
         <a class="footer-link" href="mailto:hola@tuai.cl">hola@tuai.cl</a>
       </div>
     </div>
-    <div class="wrap" style="padding-top:20px">
-      <p style="font-size:13px;color:var(--gray-footer-text)">© 2026 Tu Asesoría Inmobiliaria · tuai.cl</p>
+    <div class="wrap" style="padding-top:20px;padding-right:96px;display:flex;flex-direction:column;gap:8px">
+      <p style="font-size:13px;color:var(--gray-footer-text);line-height:1.6">{LEGAL_LINE}</p>
+      <p style="font-size:13px;color:var(--gray-footer-text);line-height:1.6">© 2026 Tu Asesoría Inmobiliaria · tuai.cl · <a href="{prefix}privacidad.html" style="color:var(--gray-300);text-decoration:underline">Política de privacidad</a></p>
     </div>
   </footer>
 
@@ -1431,7 +1434,41 @@ def home_page_html():
     return html
 
 # ======================================================================
-# 11) Escritura de todos los archivos
+# 11) Política de privacidad (privacidad.html)
+#     Meta usa la dirección https://tuai.cl/privacidad.html: no renombrar.
+# ======================================================================
+def privacy_page_html():
+    prefix = "./"  # vive en la raíz, pero el menú debe llevar a index.html#...
+    html = head_html(
+        "Política de privacidad | Tu Asesoría Inmobiliaria",
+        "Cómo Tu Asesoría Inmobiliaria trata los datos de quienes nos escriben por WhatsApp o visitan tuai.cl.",
+        prefix)
+    html += header_html(prefix)
+    html += """  <main style="flex:1">
+    <section style="padding-block:40px 80px">
+      <div class="wrap" style="display:flex;flex-direction:column;gap:12px;max-width:720px">
+        <h1 class="section-title">Política de privacidad</h1>
+        <p style="font-size:16px;color:var(--gray-700);line-height:1.6">Esta política explica cómo Tu Asesoria Inmobiliaria SpA, RUT 77.480.793-4, con domicilio en General del Canto 105, Providencia, que opera como Tu Asesoría Inmobiliaria (TuAI), trata los datos de quienes nos escriben por WhatsApp o visitan tuai.cl.</p>
+        <h2 style="font-size:19px;font-weight:700;color:var(--gray-900);margin-top:12px">Asistente virtual</h2>
+        <p style="font-size:16px;color:var(--gray-700);line-height:1.6">Usamos un asistente virtual con inteligencia artificial para responder consultas por WhatsApp sobre propiedades en venta y arriendo. Puedes pedir hablar con una persona en cualquier momento.</p>
+        <h2 style="font-size:19px;font-weight:700;color:var(--gray-900);margin-top:12px">Qué datos guardamos</h2>
+        <p style="font-size:16px;color:var(--gray-700);line-height:1.6">Tu número de WhatsApp, el nombre de tu perfil, los mensajes que nos envías y los datos que nos entregues para atenderte, como la propiedad que te interesa o el horario para una visita.</p>
+        <h2 style="font-size:19px;font-weight:700;color:var(--gray-900);margin-top:12px">Para qué los usamos</h2>
+        <p style="font-size:16px;color:var(--gray-700);line-height:1.6">Para responder tus consultas, coordinar visitas y hacer seguimiento a tu solicitud. No vendemos tus datos. Solo los compartimos con los proveedores necesarios para operar el servicio: Meta (WhatsApp), el proveedor de inteligencia artificial, el de alojamiento y los de correo y planillas. Algunos pueden procesarlos fuera de Chile.</p>
+        <h2 style="font-size:19px;font-weight:700;color:var(--gray-900);margin-top:12px">Cuánto tiempo los guardamos</h2>
+        <p style="font-size:16px;color:var(--gray-700);line-height:1.6">Mientras sea necesario para atender tu solicitud, o hasta que pidas eliminarlos.</p>
+        <h2 style="font-size:19px;font-weight:700;color:var(--gray-900);margin-top:12px">Tus derechos</h2>
+        <p style="font-size:16px;color:var(--gray-700);line-height:1.6">Puedes pedir acceso, corrección o eliminación de tus datos por WhatsApp al +56 99 8383 991 o al correo hola@tuai.cl.</p>
+      </div>
+    </section>
+  </main>
+"""
+    html += footer_html(prefix)
+    html += tail_html(prefix, ["common.js"])
+    return html
+
+# ======================================================================
+# 12) Escritura de todos los archivos
 # ======================================================================
 def write_file(rel_path, content):
     full_path = os.path.join(ROOT, rel_path)
@@ -1447,9 +1484,10 @@ def main():
     write_file("assets/home.js", HOME_JS)
     write_file("assets/ficha.js", FICHA_JS)
     write_file("index.html", home_page_html())
+    write_file("privacidad.html", privacy_page_html())
     for p in PROPERTIES:
         write_file(f"{PROP_DIR}/{p['slug']}.html", ficha_page_html(p))
-    print("Listo:", len(PROPERTIES), "fichas +", "index.html")
+    print("Listo:", len(PROPERTIES), "fichas + index.html + privacidad.html")
 
 if __name__ == "__main__":
     main()
