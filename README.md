@@ -10,6 +10,7 @@ puede servir tal cual.
 ```
 tuai-site/
 ├── index.html                  ← portada
+├── privacidad.html             ← política de privacidad (Meta usa este link)
 ├── propiedades/
 │   ├── casa-tunquen.html
 │   ├── depto-san-miguel.html
