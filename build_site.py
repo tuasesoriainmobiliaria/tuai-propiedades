@@ -383,6 +383,7 @@ _NUNOA_RESUMEN = f"""<p><strong>Bájate del Metro Plaza Egaña y ya estás llega
 <p style="margin-top:10px"><strong>Lo que necesitas saber</strong></p>
 {_UL}
 <li>Arriendo: $550.000 mensuales</li>
+<li>Se arrienda sin muebles: el mobiliario de las fotos no está incluido</li>
 <li>Gasto común: $120.000</li>
 <li>1 dormitorio y 1 baño</li>
 <li>50 m² totales: 42 m² construidos y 8 m² de terraza</li>
@@ -391,6 +392,7 @@ _NUNOA_RESUMEN = f"""<p><strong>Bájate del Metro Plaza Egaña y ya estás llega
 <p style="margin-top:10px"><strong>Un depto así, a pasos del Metro, hay que verlo en persona. Agenda tu visita hoy, antes de que otra persona se quede con él.</strong></p>"""
 
 PROPERTIES_BY_ID["p8"].update(dict(
+    video_youtube="https://www.youtube.com/watch?v=Zrb2kc8Kdgs",
     fotos=[f"{_NUNOA_FOTO_DIR}/nunoa-{n:02d}.jpg" for n in range(1, 20)],
     fotos_card=[f"{_NUNOA_FOTO_DIR}/nunoa-{n:02d}.jpg" for n in (1, 7, 6, 10, 11, 15)],
     resumen=_NUNOA_RESUMEN,
@@ -409,6 +411,7 @@ PROPERTIES_BY_ID["p8"].update(dict(
         ("Gasto común", "$ 120.000"),
         ("Total mensual aprox.", "$ 670.000"),
         ("Estacionamiento y bodega", "Incluidos"),
+        ("Amoblado", "No (se arrienda sin muebles)"),
     ],
 ))
 
