@@ -46,6 +46,8 @@ PROPERTIES = [
          comuna="Tocornal", tipo="Venta", tipo_key="venta", tag_class="tag-venta", emoji="🏭"),
     dict(id="p7", slug="terreno-metro-nuble", titulo="Terreno comercial — Metro Ñuble",
          comuna="Metro Ñuble, Santiago", tipo="Venta", tipo_key="venta", tag_class="tag-venta", emoji="📐"),
+    dict(id="p8", slug="depto-arriendo-nunoa", titulo="Depto en Ñuñoa con estacionamiento, piscina y gimnasio a pasos del Metro",
+         comuna="Ñuñoa, Santiago", tipo="Arriendo", tipo_key="arriendo", tag_class="tag-arriendo", emoji="🏢"),
 ]
 
 # Campos pendientes de carga real — nunca se inventan, van en placeholder
@@ -352,6 +354,63 @@ PROPERTIES_BY_ID["p6"]["fotos_card"] = [f"{_TOCORNAL_FOTO_DIR}/tocornal-{n:02d}.
 PROPERTIES_BY_ID["p6"]["planos"] = [
     {"label": "1º y 2º piso", "img": f"{_TOCORNAL_FOTO_DIR}/tocornal-plano.jpg"},
 ]
+
+# ----------------------------------------------------------------------
+# Departamento en arriendo — Irarrázaval 5353, Ñuñoa (p8)
+# ----------------------------------------------------------------------
+_NUNOA_FOTO_DIR = "/assets/propiedades/depto-arriendo-nunoa"
+_UL = '<ul style="list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:4px;margin:0">'
+
+_NUNOA_RESUMEN = f"""<p><strong>Bájate del Metro Plaza Egaña y ya estás llegando a casa.</strong></p>
+<p>Sin carreras. Sin perder la tarde en el camino. Abres la puerta en Irarrázaval 5353 y lo primero que ganas es tiempo.</p>
+<p style="margin-top:10px"><strong>Adentro: tu espacio</strong></p>
+<p>1 dormitorio en suite, living comedor con cocina integrada y una terraza de 8 m² con malla que une el living con el dormitorio. Orientación suroriente. Café en la mañana, aire fresco al volver.</p>
+{_UL}
+<li>Termopanel y alarma</li>
+<li>Walk-in closet</li>
+<li>Conexión para lavadora</li>
+</ul>
+<p style="margin-top:10px"><strong>Afuera de tu puerta, sin salir del edificio</strong></p>
+{_UL}
+<li>Primer nivel: parque, piscina de adultos y piscina de niños</li>
+<li>Azotea: gimnasio muy bien equipado, quinchos panorámicos y terrazas de alta vista</li>
+<li>Familia: quincho patio familiar, juegos, sala de niños y salas de lectura y juegos</li>
+<li>Trabajo y estudio: 2 salas de reuniones y 2 salas de estudio</li>
+<li>Día a día: lavandería, bicicletero y salas de eventos</li>
+</ul>
+<p style="margin-top:10px"><strong>Imagina tu domingo</strong></p>
+<p>Desayuno en tu terraza, un chapuzón en la piscina y la tarde de quincho mirando Santiago desde arriba. Todo sin tomar el auto.</p>
+<p style="margin-top:10px"><strong>Lo que necesitas saber</strong></p>
+{_UL}
+<li>Arriendo: $550.000 mensuales</li>
+<li>Gasto común: $120.000</li>
+<li>1 dormitorio y 1 baño</li>
+<li>50 m² totales: 42 m² construidos y 8 m² de terraza</li>
+<li>1 estacionamiento y 1 bodega incluidos, más estacionamiento de visitas</li>
+</ul>
+<p style="margin-top:10px"><strong>Un depto así, a pasos del Metro, hay que verlo en persona. Agenda tu visita hoy, antes de que otra persona se quede con él.</strong></p>"""
+
+PROPERTIES_BY_ID["p8"].update(dict(
+    fotos=[f"{_NUNOA_FOTO_DIR}/nunoa-{n:02d}.jpg" for n in range(1, 20)],
+    fotos_card=[f"{_NUNOA_FOTO_DIR}/nunoa-{n:02d}.jpg" for n in (1, 7, 6, 10, 11, 15)],
+    resumen=_NUNOA_RESUMEN,
+    specs_text="1D / 1B · 50 m² · Estacionamiento y bodega",
+    precio="$ 550.000 / mes",
+    uf_precio="$ 550.000 / mes",
+    clp_precio="+ gasto común $120.000",
+    dormitorios="1 (en suite)",
+    banos="1",
+    superficie_util="42 m²",
+    superficie_total="50 m² (42 + 8 m² terraza)",
+    estacionamientos="1",
+    bodega="1",
+    condiciones_arriendo=[
+        ("Arriendo mensual", "$ 550.000"),
+        ("Gasto común", "$ 120.000"),
+        ("Total mensual aprox.", "$ 670.000"),
+        ("Estacionamiento y bodega", "Incluidos"),
+    ],
+))
 
 # ======================================================================
 # 2) ESTILOS COMPARTIDOS (un solo archivo, assets/styles.css)
@@ -987,6 +1046,41 @@ def caracteristicas_grid_html(p):
     </div>""")
     return "\n    ".join(items)
 
+def ficha_secciones_html(p):
+    if p["tipo_key"] == "arriendo":
+        filas = "".join(f'<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">{k}</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{v}</span></div>' for k, v in p["condiciones_arriendo"])
+        extra = ""
+        if p["planos"]:
+            extra += f'<div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:19px;font-weight:700">Plano de la propiedad</h2>{plano_blocks_html(p)}</div>'
+        if p["mapa_img"]:
+            extra += f'<div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:19px;font-weight:700">Mapa</h2>{ficha_image_block_html(p["mapa_img"], "", "", p["titulo"])}</div>'
+        return extra + f'<div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Información económica</h2><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:2px">{filas}</div></div>'
+    return f"""        <!-- Plano -->
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Plano de la propiedad</h2>
+          {plano_blocks_html(p)}
+        </div>
+
+        <!-- Mapa -->
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Mapa</h2>
+          <div class="ph-image" style="width:100%;min-height:190px;border-radius:14px;flex-direction:column;gap:8px">
+            {ficha_image_block_html(p['mapa_img'], MAPA_PLACEHOLDER_ICON, 'Mapa pendiente de carga', f"Ubicación de {p['titulo']}")}
+          </div>
+        </div>
+
+        <!-- Información económica -->
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Información económica</h2>
+          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:2px">
+            <p style="font-size:14px;font-weight:700;color:var(--gray-900);padding-bottom:12px">Simulación de crédito a 30 años</p>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">Pie</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{p['pie']}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">Monto a financiar</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{p['monto_financiar']}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">Dividendo estimado</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{p['dividendo_estimado']}</span></div>
+            <p style="font-size:11px;color:var(--gray-500);padding-top:10px">Pie 10% · Información referencial al día de hoy. Si deseas más información puedes consultar el <a href="https://servicios.cmfchile.cl/simuladorhipotecario/aplicacion?indice=101.2.1" target="_blank" rel="noopener" style="color:var(--gray-500);text-decoration:underline">simulador hipotecario de la CMF</a>.</p>
+          </div>
+        </div>"""
+
 def ficha_page_html(p):
     prefix = "../"
     slides = "".join(ficha_slide_html(f, i) for i, f in enumerate(p["fotos"]))
@@ -1048,31 +1142,7 @@ def ficha_page_html(p):
           </button>
         </div>
 
-        <!-- Plano -->
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Plano de la propiedad</h2>
-          {plano_blocks_html(p)}
-        </div>
-
-        <!-- Mapa -->
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Mapa</h2>
-          <div class="ph-image" style="width:100%;min-height:190px;border-radius:14px;flex-direction:column;gap:8px">
-            {ficha_image_block_html(p['mapa_img'], MAPA_PLACEHOLDER_ICON, 'Mapa pendiente de carga', f"Ubicación de {p['titulo']}")}
-          </div>
-        </div>
-
-        <!-- Información económica -->
-        <div style="display:flex;flex-direction:column;gap:12px">
-          <h2 style="font-size:19px;font-weight:700;color:var(--gray-900)">Información económica</h2>
-          <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:2px">
-            <p style="font-size:14px;font-weight:700;color:var(--gray-900);padding-bottom:12px">Simulación de crédito a 30 años</p>
-            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">Pie</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{p['pie']}</span></div>
-            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">Monto a financiar</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{p['monto_financiar']}</span></div>
-            <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--gray-300)"><span style="font-size:14px;color:var(--gray-700)">Dividendo estimado</span><span style="font-size:14px;font-weight:700;color:var(--gray-900)">{p['dividendo_estimado']}</span></div>
-            <p style="font-size:11px;color:var(--gray-500);padding-top:10px">Pie 10% · Información referencial al día de hoy. Si deseas más información puedes consultar el <a href="https://servicios.cmfchile.cl/simuladorhipotecario/aplicacion?indice=101.2.1" target="_blank" rel="noopener" style="color:var(--gray-500);text-decoration:underline">simulador hipotecario de la CMF</a>.</p>
-          </div>
-        </div>
+        {ficha_secciones_html(p)}
 
         <!-- CTA -->
         <div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding-top:8px">
